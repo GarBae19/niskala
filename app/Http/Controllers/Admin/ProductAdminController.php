@@ -119,7 +119,7 @@ class ProductAdminController extends Controller
             'tamplate'      => ($product ? 'nullable' : 'required_without:tamplate_file') . '|string',
             'tamplate_file' => 'nullable|file|extensions:html,htm,txt|max:2048',
             'gambar'        => ($product ? 'nullable' : 'required') . '|image|max:4096',
-            'background'    => 'nullable|image|max:8192',
+            'background' => 'nullable|file|mimetypes:video/mp4,video/webm,image/jpeg,image/png,image/webp|max:15360',
             'musik'         => 'nullable|file|extensions:mp3,wav,ogg,m4a|max:15360',
             'hapus_musik'   => 'nullable|boolean',
         ];
