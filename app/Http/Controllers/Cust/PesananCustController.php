@@ -1554,6 +1554,7 @@ class PesananCustController extends Controller
         $product = Product::findOrFail($this->decryptId($id));
 
         $html = $product->tamplate;
+        $html = preg_replace_callback('/\{\{\s*tamu_undangan\s*\}\}/', fn() => e('Nama Tamu Undangan'), $html);
         foreach ($this->customerPlaceholders($this->extractPlaceholders($html)) as $field) {
             if (str_starts_with($field, 'foto_')) {
                 // foto: kirim dataURL dari browser, validasi prefix data:image/
